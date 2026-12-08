@@ -32,8 +32,10 @@ def validera_ny_användare(namn, ålder):
     användar_åldrar.append(ålder)
 
 def beräkna_royalty(antal_spelningar, antal_artister, år):
-    assert år >= 2006, "Året får inte vara innan 2006"
-    assert antal_artister > 0, "Det måste finnas minst en artist"
+    if år < 2020:
+        raise ValueError("Året måste vara 2020 eller senare")
+    if antal_artister <= 0:
+        raise ValueError("Det måste finnas minst en artist")
     total_pott = antal_spelningar * 0.04
     return total_pott / antal_artister
 
@@ -43,7 +45,8 @@ def visa_användare():
         print(f"{i}: {användare[i]}")
         
     val = int(input("Välj index för att se ålder: "))
-    assert val >= 0, "Val måste vara ett giltigt index"
+    if val >= len(användare):
+        raise IndexError()
     print(f"{användare[val]} är {användar_åldrar[val]} år gammal.")
 
 def skapa_användare():
@@ -88,8 +91,11 @@ def skapa_ny_låt():
 def köpa_premium():
     pris = 119
     kod = input("Ange rabattkod (t.ex. STUDENT eller INGEN): ").upper()
-    assert kod in rabattkoder, "Ogiltig rabattkod"
-    slutpris = pris * rabattkoder[kod]
+    try:
+        slutpris = pris * rabattkoder[kod]
+    except KeyError:
+        print("Ogiltig rabattkod, standardpris gäller.")
+        slutpris = pris
     print(f"Ditt pris för Spotify Premium blir: {slutpris:.2f} kr/mån.")
 
 def hantera_royalty():
@@ -134,8 +140,6 @@ def main():
                     break
                 else:
                     print("Ogiltigt menyval, försök igen.")
-            except AssertionError as e:
-                print(e)
             except ValueError as e:
                 if "invalid literal" in str(e):
                     print("Du måste ange ett giltigt tal!")
