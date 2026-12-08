@@ -15,12 +15,12 @@ Just nu kraschar hela programmet så fort en användare stavar fel, skriver boks
 ## Kravlista (Definition of Done (DoD))
 För att din inlämning ska bli godkänd måste programmet hantera följande:
 
-- [ ] **Siffror & Text (`ValueError`):** Programmet får inte krascha om användaren skriver text där det förväntas ett heltal eller decimaltal.
-- [ ] **Listor & Index (`IndexError`):** Om användaren väljer en låt eller användare som inte finns i listan (inklusive negativa tal som `-1`!) ska ett tydligt felmeddelande visas.
-- [ ] **Rabattkoder (`KeyError`):** Om man skriver in en rabattkod som inte finns ska programmet fånga felet och meddela att koden är ogiltig.
-- [ ] **Rimlighetskontroller (`raise` / `assert`):**
+- [x] **Siffror & Text (`ValueError`):** Programmet får inte krascha om användaren skriver text där det förväntas ett heltal eller decimaltal.
+- [x] **Listor & Index (`IndexError`):** Om användaren väljer en låt eller användare som inte finns i listan (inklusive negativa tal som `-1`!) ska ett tydligt felmeddelande visas.
+- [x] **Rabattkoder (`KeyError`):** Om man skriver in en rabattkod som inte finns ska programmet fånga felet och meddela att koden är ogiltig.
+- [x] **Rimlighetskontroller (`raise` / `assert`):**
   - Det ska inte gå att registrera en användare med tomt namn eller som är under 13 år (`raise ValueError`).
   - Det ska inte gå att skapa en låt med 0 eller negativa sekunder (`raise ValueError`).
   - Beräkning av artist-royalty (`beräkna_royalty`) får inte köras för årtal före Spotifys grundande 2006 (`assert` eller `raise`).
-- [ ] **Matematik (`ZeroDivisionError`):** Det ska inte gå att beräkna snittlängd på en tom spellista (0 låtar) eller dela artist-royalty på 0 artister.
-- [ ] **Avslut (`KeyboardInterrupt`):** Om någon trycker `Ctrl + C` i terminalen ska programmet avslutas snyggt med en hälsning istället för röd feltext.
+- [x] **Matematik (`ZeroDivisionError`):** Det ska inte gå att beräkna snittlängd på en tom spellista (0 låtar) eller dela artist-royalty på 0 artister.
+- [x] **Avslut (`KeyboardInterrupt`):** Om någon trycker `Ctrl + C` i terminalen ska programmet avslutas snyggt med en hälsning istället för röd feltext.
