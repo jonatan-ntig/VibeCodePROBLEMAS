@@ -58,10 +58,12 @@ def lägg_till_i_spellista():
         print(f"{i}: {låtar[i]} ({låt_längder[i]} sek)")
     
     val = int(input("Välj låtnummer att lägga till: "))
-    assert 0 <= val < len(låtar), "Ogiltigt låtnummer"
-    min_spellista.append(låtar[val])
-    min_spellista_längder.append(låt_längder[val])
-    print(f"La till '{låtar[val]}' i din spellista.")
+    try:
+        min_spellista.append(låtar[val])
+        min_spellista_längder.append(låt_längder[val])
+        print(f"La till '{låtar[val]}' i din spellista.")
+    except IndexError:
+        print("Ogiltigt låtnummer, försök igen.")
 
 def visa_spellista():
     print("\n--- Din spellista ---")
